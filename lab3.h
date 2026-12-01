@@ -10,6 +10,7 @@ int get_choice();
 int input_numbers(int **numbers, int *count);
 
 Node *push(Node *top, int value);
+Node *pop(Node **top);
 Node *create_stack(int *numbers, int count);
 void free_stack(Node *head);
 Node *insertion_sort(Node *head);
