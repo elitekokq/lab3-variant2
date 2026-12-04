@@ -13,5 +13,7 @@ program.o: program.c lab3.h
 operations.o: operations.c lab3.h
 	clang -c operations.c
 
+run:
+	./lab3
 clean:
 	rm -f *.o lab3
