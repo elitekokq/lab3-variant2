@@ -2,3 +2,5 @@ lab3
 *.o
 .DS_Store
 numbers.txt
+benchmark.csv
+benchmark.png

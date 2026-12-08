@@ -122,8 +122,14 @@ double measure_time(int *a, int n, int use_merge) {
 }
 
 void benchmark() {
-    int sizes[] = {100, 250, 500, 1000, 2000, 4000, 8000};
-    int total = 7;
+    int sizes[] = {100, 250, 500, 1000, 2000, 4000, 8000, 16000, 25000, 50000};
+    int total = sizeof(sizes) / sizeof(sizes[0]);
+    struct {
+        int count;
+        double insertion_ms;
+        double merge_ms;
+    } results[sizeof(sizes) / sizeof(sizes[0])];
+
     printf("\nколичество   вставками (мс)   слиянием (мс)\n");
 
     for (int i = 0; i < total; i++) {
@@ -146,8 +152,28 @@ void benchmark() {
             printf("не хватает памяти для теста.\n");
             return;
         }
+        results[i].count = n;
+        results[i].insertion_ms = t1;
+        results[i].merge_ms = t2;
         printf("%-12d %-17.6f %.6f\n", n, t1, t2);
     }
+
+    FILE *csv = fopen("benchmark.csv", "w");
+    if (csv == NULL) {
+        printf("не удалось открыть benchmark.csv для записи\n");
+        return;
+    }
+
+    fprintf(csv, "count,insertion_ms,merge_ms\n");
+    for (int i = 0; i < total; i++) {
+        fprintf(csv, "%d,%.6f,%.6f\n", results[i].count,
+                results[i].insertion_ms, results[i].merge_ms);
+    }
+    if (fclose(csv) != 0) {
+        printf("не удалось сохранить benchmark.csv\n");
+        return;
+    }
+    printf("замеры сохранены в benchmark.csv\n");
 }
 
 void sort_input() {
@@ -160,7 +186,7 @@ void sort_input() {
     }
     stack = create_stack(numbers, count);
     if (stack == NULL) {
-        printf("не удалось создать стек.\n");
+        printf("не удалось создать стек\n");
         free(numbers);
         return;
     }
@@ -177,7 +203,7 @@ void sort_input() {
     if (save_numbers("numbers.txt", numbers, count, stack)) {
         printf("результат сохранён в numbers.txt\n");
     } else {
-        printf("не удалось сохранить файл.\n");
+        printf("не удалось сохранить файл\n");
     }
     free_stack(stack);
     free(numbers);
