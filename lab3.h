@@ -26,5 +26,7 @@ void benchmark();
 void sort_input();
 
 void run_program(int argc, char *argv[]);
+void run_string_menu(void);
+int benchmark_strings(void);
 
 #endif

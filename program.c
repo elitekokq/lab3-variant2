@@ -149,7 +149,7 @@ void benchmark() {
         free(a);
 
         if (t1 < 0 || t2 < 0) {
-            printf("не хватает памяти для теста.\n");
+            printf("не хватает памяти для теста\n");
             return;
         }
         results[i].count = n;
